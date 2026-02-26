@@ -34,13 +34,15 @@ void main() {
                 System.out.println(client01.getCpf());
                 client01.setBankId(bank.getSerial());
 
+                bank.listarClientes();
+
                 System.out.println("Sua conta foi criada com sucesso, " + client01.getName());
                 System.out.println("Seu saldo atual é R$" + client01.getSaldo());
 
                 boolean userActionLoop = true;
 
                 while (userActionLoop) {
-                    System.out.println("O que gostaria de fazer?\nDepositar;\nSair\nSaldo\nInformações");
+                    System.out.println("O que gostaria de fazer?\nDepositar;\nSair\nSaldo\nInformações\nCrédito");
                     String userAction = sc.nextLine().toLowerCase();
 
                     if (userAction.equals("depositar")) {
@@ -56,8 +58,11 @@ void main() {
                     }
                     else if (userAction.equals("info")){
                         client01.infoCliente(bank);
-                    }
-                    else if (userAction.equals("sair")) {
+                    } else if (userAction.equals("credito")) {
+                        System.out.println("Vamos checar sua disponibilidade para crédito");
+                        bank.checarCredito(client01);
+                        System.out.println("Limite de crédito é de: R$" + client01.getLimiteCredito());
+                    } else if (userAction.equals("sair")) {
                         System.out.println("Ação Cancelada");
                         userActionLoop = false;
                         cadastroBanco = false;

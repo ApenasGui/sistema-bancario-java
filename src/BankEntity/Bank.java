@@ -49,4 +49,11 @@ public class Bank {
             System.out.println(c.getName());
         }
     }
+
+    public void checarCredito(Client client){
+        if(client.getSaldo() >= 1500){
+            System.out.println("Parabéns, você está apto para ter um cartão de crédito");
+            client.setLimiteCredito(1500.00);
+        }
+    }
 }
